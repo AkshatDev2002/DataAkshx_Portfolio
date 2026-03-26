@@ -31,7 +31,7 @@
 **A cyberpunk-themed, data-engineering-flavoured personal portfolio**  
 *Built like a data pipeline. Feels like a hacker workstation.*
 
-[🚀 Live Demo](#) · [📧 Contact](mailto:akshat@example.com) · [🐛 Report Bug](#) · [✨ Request Feature](#)
+[🚀 Live Demo](https://data-akshx-portfolio.vercel.app/) · [📧 Contact](mailto:dakshat75@gmail.com) · [🐛 Report Bug](mailto:dakshat75@gmail.com) · [✨ Request Feature](mailto:dakshat75@gmail.com)
 
 </div>
 

@@ -31,7 +31,7 @@ export default function About() {
       <div className={styles.kvGrid}>
         {[
           ["location", "India"],
-          ["experience", "2+ years"],
+          ["experience", "3+ years"],
           ["current_focus", "ETL Pipelines · Data Platforms · Lakehouse"],
           ["core_stack", "Spark · Databricks · Ab Initio · SQL · PySpark"],
           ["frontend", "React · Next.js · TypeScript"],
