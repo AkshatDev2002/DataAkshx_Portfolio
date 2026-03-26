@@ -1,0 +1,331 @@
+/* ============================================================
+   Sections.module.css — shared styles for all section content
+   ============================================================ */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Generic text block ── */
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.blockLabel {
+  font-size: var(--font-size-xs);
+  color: var(--accent-green);
+  letter-spacing: var(--tracking-wide);
+  font-weight: 600;
+}
+
+.sectionText {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  line-height: 1.75;
+  letter-spacing: var(--tracking-base);
+}
+
+/* ── KV grid (About) ── */
+.kvGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.kvRow {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 150ms ease;
+}
+
+.kvRow:last-child { border-bottom: none; }
+.kvRow:hover      { background: var(--bg-sidebar-hover); }
+
+.kvKey {
+  padding: 0.5rem 0.75rem;
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  letter-spacing: var(--tracking-widest);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.kvVal {
+  padding: 0.5rem 0.75rem;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-base);
+}
+
+/* ── Timeline ── */
+.timelineEntry {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: -1px;
+}
+
+.timelineMeta {
+  padding: 1rem 0.75rem;
+  border-right: 1px solid var(--border-subtle);
+  background: #0d1420;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.period {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  letter-spacing: var(--tracking-base);
+  line-height: 1.5;
+}
+
+.grade {
+  font-size: var(--font-size-xs);
+  color: var(--accent-green-secondary);
+  letter-spacing: var(--tracking-base);
+}
+
+.timelineBody {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--bg-sidebar);
+}
+
+.jobHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.jobRole {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-base);
+}
+
+.jobCompany {
+  font-size: var(--font-size-xs);
+  color: var(--accent-green-secondary);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* ── Tags ── */
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.tag {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 7px;
+  letter-spacing: var(--tracking-base);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.tag:hover {
+  color: var(--accent-green-secondary);
+  border-color: rgba(22,199,132,0.3);
+}
+
+/* ── Bullets ── */
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bullet {
+  display: flex;
+  gap: 0.5rem;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  line-height: 1.65;
+  letter-spacing: var(--tracking-base);
+}
+
+.bulletMark { color: var(--accent-green); flex-shrink: 0; }
+
+/* ── Skills grid ── */
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.skillGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.875rem;
+  background: var(--bg-sidebar);
+}
+
+.skillCategory {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+.skillItems { display: flex; flex-direction: column; gap: 0.2rem; }
+
+.skillItem {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-base);
+  cursor: default;
+  transition: color 150ms ease;
+}
+
+.skillItem:hover { color: var(--accent-green); }
+
+/* ── Projects grid ── */
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--bg-sidebar);
+  transition: background 150ms ease;
+}
+
+.projectCard:hover { background: var(--bg-sidebar-hover); }
+
+.projectHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.projectTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.statusDot {
+  width: 6px; height: 6px;
+  flex-shrink: 0;
+}
+
+.projectName {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectType {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.projectDesc {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  line-height: 1.65;
+  letter-spacing: var(--tracking-base);
+}
+
+.projectMeta { display: flex; gap: 1rem; }
+
+.projectMetric {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--accent-green);
+  letter-spacing: var(--tracking-base);
+}
+
+/* ── Freelancing ── */
+.freelanceGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.freelanceCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-sidebar);
+  transition: background 150ms ease;
+}
+
+.freelanceCard:last-child { border-bottom: none; }
+.freelanceCard:hover      { background: var(--bg-sidebar-hover); }
+
+.servicesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.serviceRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 150ms ease;
+}
+
+.serviceRow:last-child { border-bottom: none; }
+.serviceRow:hover      { background: var(--bg-sidebar-hover); }
+
+.servicePrompt {
+  color: var(--accent-green);
+  font-weight: 700;
+  font-size: var(--font-size-xs);
+}
+
+.serviceText {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-base);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .timelineEntry { grid-template-columns: 1fr; }
+  .timelineMeta  { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+  .projectGrid   { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,48 @@
+/* portfolio.module.css */
+
+.page {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.prompt       { color: var(--accent-green); font-weight: 700; }
+.sep          { color: var(--text-dim); }
+.current      { color: var(--text-primary); letter-spacing: var(--tracking-wide); }
+.visitorCrumb { color: var(--accent-green-secondary); letter-spacing: var(--tracking-wide); }
+
+.pipelineId {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  letter-spacing: var(--tracking-base);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .page { padding-top: 3.5rem; }
+}

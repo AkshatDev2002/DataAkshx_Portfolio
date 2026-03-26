@@ -1,65 +1,123 @@
-import Image from "next/image";
+/**
+ * app/page.tsx
+ *
+ * Original home page — unchanged content.
+ * The bglogo.png CSS background has been replaced by the Three.js
+ * hacker scene canvas (position:fixed, z-index:0, pointer-events:none).
+ * All existing sections (hero, stats, activity log) sit on top at z-index:1
+ * exactly as before — only the background source changed.
+ */
 
-export default function Home() {
+import { Suspense } from "react";
+import HackerSceneClient from "@/components/ThreeBackground/HackerSceneClient"
+import styles from "./page.module.css";
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <>
+      {/* ── 3D background (replaces bglogo.png ::before) ── */}
+      <HackerSceneClient />
+
+      {/* ── Original page content — untouched ── */}
+      <div className={styles.page}>
+        {/* Terminal-style breadcrumb header */}
+        <header className={styles.pageHeader}>
+          <div className={styles.breadcrumb}>
+            <span className={styles.breadcrumbPrompt}>~</span>
+            <span className={styles.breadcrumbSep}>/</span>
+            <span className={styles.breadcrumbCurrent}>home</span>
+            <span className={styles.cursor} aria-hidden="true" />
+          </div>
+          <div className={styles.timestamp} aria-label="Last updated timestamp">
+            last_sync: 2026-03-10T09:42:11Z
+          </div>
+        </header>
+
+        <div className={styles.divider} role="separator" />
+
+        {/* Hero block */}
+        <section className={styles.heroSection} aria-labelledby="hero-heading">
+          <div className={styles.heroMeta}>
+            <span className={styles.metaTag}>Akshat_Dev.profile</span>
+          </div>
+
+          <h1 className={styles.heroTitle} id="hero-heading">
+            <span className={styles.heroTitleAccent}>Data</span>
+            <br />
+            Engineer
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className={styles.heroSubtitle}>
+            With 3+ years of  hands-on experience in Ab Initio, Apache Spark, SQL, and Unix/Linux, building and supporting scalable ETL pipelines across banking, telecom, and EdTech domains. Strong in ETL development, performance tuning, data validation, and L1/L2 production support, with growing expertise in Databricks and Snowflake.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+          <div className={styles.techStack}>
+            {[
+              "Apache Spark",
+              "Databricks",
+              "Snowflake",
+              "Apache Airflow",
+              "Ab Initio",
+              "Linux",
+              "Python",
+              "SQL",
+            ].map((tech) => (
+              <span key={tech} className={styles.techTag}>
+                {tech}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <div className={styles.divider} role="separator" />
+
+        {/* Stats grid */}
+        <section className={styles.statsSection} aria-label="Career statistics">
+          <div className={styles.statsGrid}>
+            {[
+              { label: "pipelines_built", value: "30+",   unit: "jobs"    },
+              { label: "data_processed",  value: "50+",   unit: "TB/day"  },
+              { label: "uptime_sla",      value: "97.7",  unit: "percent" },
+              { label: "latency_p99",     value: "< 200", unit: "ms"      },
+            ].map((stat) => (
+              <div key={stat.label} className={styles.statCard}>
+                <span className={styles.statLabel}>{stat.label}</span>
+                <span className={styles.statValue}>{stat.value}</span>
+                <span className={styles.statUnit}>{stat.unit}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <div className={styles.divider} role="separator" />
+
+        {/* Recent activity log */}
+        <section className={styles.logSection} aria-labelledby="log-heading">
+          <h2 className={styles.sectionHeading} id="log-heading">
+            <span className={styles.prompt}>$</span> activity.log --tail 5
+          </h2>
+
+          <div className={styles.logList} role="list">
+            {[
+            { ts: "2026-03-11 09:00", level: "INFO", msg: "Joined Highspring as an Associate Data Engineer; deployed to Google as a client engagement" },
+            { ts: "2026-03-05 18:22", level: "INFO", msg: "Commenced advanced SQL and Python problem-solving practice on LeetCode" },
+            { ts: "2026-02-05 11:05", level: "WARN", msg: "Began formal study of Data Structures and Algorithms (DSA)" },
+            { ts: "2026-01-17 23:58", level: "INFO", msg: "Completed Databricks programme, including an end-to-end project implementation" },
+            { ts: "2025-12-31 09:00", level: "INFO", msg: "Developed Vyanta Global’s official website as an independent freelance project" },
+            ].map((entry, i) => (
+              <div key={i} className={styles.logEntry} role="listitem">
+                <span className={styles.logTimestamp}>{entry.ts}</span>
+                <span className={`${styles.logLevel} ${
+                  entry.level === "WARN" ? styles.logLevelWarn : styles.logLevelInfo
+                }`}>
+                  [{entry.level}]
+                </span>
+                <span className={styles.logMsg}>{entry.msg}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
