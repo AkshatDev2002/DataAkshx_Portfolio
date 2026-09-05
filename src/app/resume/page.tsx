@@ -184,7 +184,6 @@ export default function ResumePage() {
     role: "Associate Data Engineer",
     company: "Highspring",
     period: "March 2026 → Current",
-<<<<<<< HEAD
     stack: ["Google BigQuery", "Google Cloud", "Dataproc", "Apache Spark (PySpark)"," Python","SQL", "Google Cloud Platform (GCP)", "ETL", "Google Colab"," DataNexus", "PLX Workflows", "Feedback Hub LLM Insights"],
     bullets: [
       "Led the end-to-end migration of Google's internal feedback analytics pipeline from DataNexus and PLX workflows to a modern BigQuery + Dataproc architecture on GCP, redesigning ETL workflows in PySpark, Python, and SQL to improve scalability, maintainability, and retiring dependency on the deprecated internal stack.",
@@ -194,19 +193,11 @@ export default function ResumePage() {
       "Architected RAG-based pipelines to deprecate the internal Feedback Hub LLM Insights tool, addressing chronic latency and data-freshness issues that impacted downstream reporting.",
       "Engineered and optimized production LLM prompts using Jinja templates for user feedback classification and analysis, achieving 97% precision and 99% recall while improving automated insight generation and data quality. ",
       " Worked closely with the Agentic AI, Data Visualization, and other engineering teams to get AI-assisted workflows into production — wiring intelligent agents on top of the BigQuery and Dataproc pipelines and building out executive-facing dashboards so leadership had a clear read on what was happening."
-=======
-    stack: ["GCP", "Data Nexus", "Big Query", "Google's internal data ecosystem", "SQL", "Python"],
-    bullets: [
-      " Working On-Site at Google as part of a Highspring client engagement, contributing to the design, development, and support of search feedback operation for Google's Knowledge Panel within Google's internal data ecosystem using Data Nexus, BigQuery, and custom GCP services.",
-      " Collaborating closely with Google's data engineering teams to understand data requirements, integrate with internal data platforms, and ensure seamless data flow across various systems while adhering to Google's security and compliance standards.",
-      " Developing and optimizing SQL queries and Python scripts for data processing, transformation, and validation to support critical business use cases and analytics workloads within Google's infrastructure.",
->>>>>>> 75108b7fd05a36354e5df11bf65af32125182f82
     ],
   },
   {
     role: "Junior Data Engineer",
     company: "BxData Tech Soltuions Pvt. Ltd.",
-<<<<<<< HEAD
     period: "August 2023 → December 2025",
     stack: ["Ab Inito GDE", "Ab Initio Control Center", "Apache Kafka", "Apache Spark", "Apache Airflow", "HDFS", "Hive", "PySpark", "SQL", "Linux(Scripting)", "Grafana"],
     bullets: [
@@ -220,34 +211,6 @@ export default function ResumePage() {
     ],
   },
   
-=======
-    period: "April 2025 → December 2025",
-    stack: ["Ab Inito", "Apache Spark", "Apache Airflow", "HDFS", "Hive", "PySpark", "SQL", "Linux(Scripting)", "Grafana"],
-    bullets: [
-      " Designed and developed batch and event-driven ETL pipelines using Ab Initio GDE and Co>Operating System to process data from secure Linux servers into Hive and Hadoop environments.",
-      "Implemented SCD Type 2 logic, data validation, and HDT separation using core Ab Initio components such as FBE, Reformat, Rollup, Scan, Join, Partition, and Redefine to ensure accurate historical tracking and high data quality.",
-      "Built scalable data processing workflows for large-volume batch loads and event-triggered jobs, optimizing performance through effective partitioning and parallel processing techniques.",
-      "Monitored and supported enterprise-scale Ab Initio ETL pipelines using Control Center across multiple environments, ensuring high availability and operational stability.",
-      "Collaborated with upstream and downstream teams to manage source ingestion, troubleshoot job failures, and ensure reliable delivery of processed data to Hive and Hadoop systems.",
-      "Provided L2 production support, including job monitoring, failure analysis, SLA-driven incident resolution, and controlled reruns.",
-      "Executed SQL-based data validation and reconciliation across Oracle databases and Hadoop ecosystems to maintain data integrity.",
-      "Managed Linux/Unix environments, performing system health checks, log analysis, and proactive performance tuning to prevent pipeline disruptions.",
-    ],
-  },
-  {
-    role: "Data Analyst",
-    company: "Pass 11 Plus under JMS Provider Ltd.",
-    period: "Feb 2023 → March 2025",
-    stack: ["SQL", "Excel", "Power Bi"],
-    bullets: [
-      "Owned end-to-end analytics for 2,000+ students across multiple tuition centres, using SQL, Excel, and Power BI.",
-      "Designed and optimized complex SQL queries (CTEs, joins, window functions) for performance tracking and KPI analysis.",
-      "Developed and maintained SQL stored procedures to upsert student records, ensuring accurate and consistent data management across academic and administrative systems.",
-      "Implemented soft delete logic to manage inactive student records while preserving historical data for reporting and compliance purposes.",
-      "Delivered ad-hoc insights and performance summaries to management and teaching staff.",
-    ],
-  },
->>>>>>> 75108b7fd05a36354e5df11bf65af32125182f82
           ].map((job) => (
             <div key={job.role} className={styles.timelineEntry}>
               <div className={styles.timelineMeta}>
@@ -287,20 +250,12 @@ export default function ResumePage() {
 
         <div className={styles.skillsGrid}>
           {[
-<<<<<<< HEAD
             { category: "languages",     items: ["Python", "SQL",  "Linux(Scripting)"] },
             { category: "big bata & bata processing",    items: ["Dataproc","dbt","Apache Spark", "Apache Kafka", "Apache Airflow", "Databricks", "Ab Initio", "Hadoop"]},
             { category: "data warehouse", items: ["Snowflake", "Big Query"] },
             { category: "data analytics and visualization:",     items: ["Power BI", "PLX Dashboard", "Advanced Excel"] },
             { category: "cloud platforms:", items: ["Google Cloud Platform", "Microsoft Azure"] },
             { category: "database", items: ["SQL Server", "MySQL"] },
-=======
-            { category: "languages",     items: ["Python", "SQL",  "Linux(Scripting)","JavaScript", "TypeScript", "HTML", "CSS"  ] },
-            { category: "processing",    items: ["Apache Spark", "PySpark",  "Ab Initio"] },
-            { category: "platforms",     items: ["Databricks", "Snowflake", "Hive","React.Js", "Next.Js","Express.Js", "Node.Js"] },
-            { category: "orchestration", items: ["Apache Airflow", "Yarn", "Grafana"] },
-            { category: "database",      items: ["PostgreSQL", "MySQL", "MongoDB", "HDFS"] },
->>>>>>> 75108b7fd05a36354e5df11bf65af32125182f82
             { category: "infra",         items: ["Docker", "Kubernetes"] },
           ].map((group) => (
             <div key={group.category} className={styles.skillGroup}>
