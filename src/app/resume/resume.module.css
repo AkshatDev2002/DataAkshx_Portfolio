@@ -1,0 +1,353 @@
+/* resume.module.css */
+
+.page { max-width: 780px; display: flex; flex-direction: column; gap: 0; }
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+}
+
+.breadcrumb { display: flex; align-items: center; gap: 4px; font-size: var(--font-size-sm); color: var(--text-muted); }
+.prompt { color: var(--accent-green); font-weight: 700; }
+.sep { color: var(--text-dim); }
+.current { color: var(--text-primary); letter-spacing: var(--tracking-wide); }
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.viewBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--font-size-xs);
+  font-family: var(--font-mono);
+  color: var(--accent-green);
+  border: 1px solid var(--border-accent);
+  padding: 4px 12px;
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
+  background: transparent;
+  transition: box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.viewBtn:hover {
+  background: var(--accent-green-dim);
+  box-shadow: var(--glow-border);
+}
+
+.downloadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 12px;
+  letter-spacing: var(--tracking-wide);
+  text-decoration: none;
+  transition: box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.downloadBtn:hover {
+  color: var(--accent-green);
+  border-color: var(--border-accent);
+  background: var(--accent-green-dim);
+  box-shadow: var(--glow-border);
+}
+
+.divider { height: 1px; background: var(--border-subtle); margin: 1.75rem 0; }
+
+.section { display: flex; flex-direction: column; gap: 1rem; }
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* ── Timeline ── */
+.timeline { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border-subtle); }
+
+.timelineEntry {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.timelineEntry:last-child { border-bottom: none; }
+
+.timelineMeta {
+  padding: 1.25rem 1rem 1.25rem 1.25rem;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-sidebar);
+}
+
+.timelinePeriod {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  letter-spacing: var(--tracking-base);
+  line-height: 1.6;
+  display: block;
+}
+
+.timelineContent {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  background: var(--bg-sidebar);
+  transition: background var(--transition-fast);
+}
+
+.timelineEntry:hover .timelineContent,
+.timelineEntry:hover .timelineMeta { background: var(--bg-sidebar-hover); }
+
+.jobHeader { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+
+.jobRole {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-base);
+}
+
+.jobCompany {
+  font-size: var(--font-size-xs);
+  color: var(--accent-green-secondary);
+  letter-spacing: var(--tracking-wide);
+}
+
+.jobStack { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+
+.stackTag {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 6px;
+  letter-spacing: var(--tracking-base);
+}
+
+.bulletList { display: flex; flex-direction: column; gap: 0.3rem; padding: 0; }
+
+.bullet {
+  display: flex;
+  gap: 0.5rem;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  line-height: 1.65;
+  letter-spacing: var(--tracking-base);
+}
+
+.bulletSymbol { color: var(--accent-green); flex-shrink: 0; }
+
+/* ── Skills ── */
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.skillGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--bg-sidebar);
+}
+
+.skillCategory {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--text-dim);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+.skillItems { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.skillItem {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-base);
+  transition: color var(--transition-fast);
+  cursor: default;
+}
+
+.skillItem:hover { color: var(--accent-green); }
+
+@media (max-width: 768px) {
+  .page { padding-top: 3.5rem; }
+  .timelineEntry { grid-template-columns: 1fr; }
+  .timelineMeta { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+  .headerActions { gap: 0.375rem; }
+  .modalBackdrop { padding: 0; align-items: stretch; }
+  .modal { height: 100vh; max-height: 100vh; max-width: 100%; border: none; border-top: 1px solid var(--border-accent); }
+}
+
+/* ============================================================
+   PDF MODAL
+   ============================================================ */
+
+.modalBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 960px;
+  height: 88vh;
+  max-height: 88vh;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 0 40px rgba(0, 255, 136, 0.08), 0 24px 64px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  position: relative;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  background: #0d1420;
+}
+
+.modalTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.modalPrompt {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--accent-green);
+  flex-shrink: 0;
+}
+
+.modalTitleText {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modalTag {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 6px;
+  letter-spacing: var(--tracking-wide);
+  flex-shrink: 0;
+}
+
+.modalClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.modalClose:hover {
+  color: var(--error-red);
+  border-color: rgba(255, 77, 79, 0.4);
+  background: rgba(255, 77, 79, 0.06);
+}
+
+.modalClose:focus-visible {
+  outline: 1px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+.modalBody {
+  flex: 1;
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+.pdfFrame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--border-subtle);
+  background: #0d1420;
+  flex-shrink: 0;
+}
+
+.modalFooterText {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  letter-spacing: var(--tracking-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modalDownload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--font-size-xs);
+  color: var(--accent-green-secondary);
+  letter-spacing: var(--tracking-wide);
+  text-decoration: none;
+  border: 1px solid rgba(22, 199, 132, 0.25);
+  padding: 3px 10px;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.modalDownload:hover {
+  background: rgba(22, 199, 132, 0.08);
+  box-shadow: 0 0 8px rgba(22, 199, 132, 0.2);
+}

@@ -1,0 +1,45 @@
+/* contact.module.css — page shell */
+
+.page {
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.prompt  { color: var(--accent-green); font-weight: 700; }
+.sep     { color: var(--text-dim); }
+.current { color: var(--text-primary); letter-spacing: var(--tracking-wide); }
+
+.meta {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  letter-spacing: var(--tracking-base);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 768px) {
+  .page { padding-top: 3.5rem; }
+}

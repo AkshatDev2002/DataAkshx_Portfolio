@@ -1,0 +1,41 @@
+/* ============================================================
+   HackerCharacter — Lottie overlay positioned over the canvas
+   ============================================================ */
+
+.wrapper {
+  position: fixed;
+  top: 5%;
+  right: 5vw;
+  width: clamp(280px, 32vw, 520px);
+  z-index: 1;
+  pointer-events: none;
+  transition: filter 300ms ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.lottie {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Slightly fade on light mode so it doesn't overpower the UI */
+[data-theme="light"] .wrapper {
+  opacity: 0.88;
+}
+
+/* Responsive — shrink on smaller desktops */
+@media (max-width: 1280px) {
+  .wrapper {
+    width: clamp(220px, 26vw, 380px);
+    right: 2vw;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Hidden on non-desktop — matches HackerSceneClient guard */
+  .wrapper {
+    display: none;
+  }
+}
