@@ -6,7 +6,15 @@ export default function About() {
     <div className={styles.section}>
       <div className={styles.sectionBlock}>
         <p className={styles.sectionText}>
+<<<<<<< HEAD
           AI-ready Data Engineer with 3+ years building and operating production data pipelines on GCP — BigQuery and Dataproc — with a background in Apache Spark (PySpark), Hadoop, Hive, and Kafka. Independently build Databricks projects and continuously explore emerging data stacks to stay current with evolving distributed processing patterns. Adept at engineering production-grade LLM prompts using Jinja templates to drive scalable AI-driven automation.
+=======
+          Data Engineer with 3+ years of hands-on experience building and supporting
+          large-scale ETL pipelines across banking, telecom, and EdTech
+          domains. Experienced in developing distributed data processing
+          workflows using Ab Initio, Apache Spark, and SQL while operating
+          within Linux-based data platforms and Hadoop ecosystems.
+>>>>>>> 75108b7fd05a36354e5df11bf65af32125182f82
         </p>
 
         <p className={styles.sectionText}>
@@ -28,7 +36,14 @@ export default function About() {
         {[
           ["location", "India"],
           ["experience", "3+ years"],
+<<<<<<< HEAD
           ["availability", "open to fulltime and freelance opportunities"],
+=======
+          ["current_focus", "ETL Pipelines · Data Platforms · Lakehouse"],
+          ["core_stack", "Spark · Databricks · Ab Initio · SQL · PySpark"],
+          ["frontend", "React · Next.js · TypeScript"],
+          ["availability", "open to freelance opportunities only"],
+>>>>>>> 75108b7fd05a36354e5df11bf65af32125182f82
           ["timezone", "IST (UTC+5:30)"],
         ].map(([k, v]) => (
           <div key={k} className={styles.kvRow}>

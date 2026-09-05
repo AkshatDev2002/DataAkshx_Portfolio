@@ -8,7 +8,6 @@
  * exactly as before — only the background source changed.
  */
 
-import { Suspense } from "react";
 import HackerSceneClient from "@/components/ThreeBackground/HackerSceneClient"
 import styles from "./page.module.css";
 

@@ -11,7 +11,11 @@
  * reCAPTCHA token is fetched silently on submit (v3, no challenge).
  */
 
+<<<<<<< HEAD
 import { useState, useCallback} from "react";
+=======
+import { useState, useCallback, useRef } from "react";
+>>>>>>> 75108b7fd05a36354e5df11bf65af32125182f82
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import styles from "./Contact.module.css";
